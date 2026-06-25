@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escuela de IA · Caminos Abiertos + Nahual</title>
+<meta name="description" content="Curso gratuito de inteligencia artificial para jóvenes. Educación popular + tecnología. Aprendé a crear con IA, hacer tu propia app, generar imágenes y construir agentes. Sábados a la mañana." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sol:#F4A81D;        /* amarillo dorado */
+    --sol-claro:#FBD26B;
+    --naranja:#E0611A;    /* naranja Caminos */
+    --naranja-osc:#B8470F;
+    --crema:#FFF6E6;      /* fondo cálido */
+    --crema2:#FBEBCB;
+    --tinta:#2C2114;      /* marrón tinta */
+    --marron:#7A4419;
+    --gris:#6b5d49;
+    --verde:#3C6E47;      /* guiño Nahual / naturaleza */
+    --sombra:0 16px 40px rgba(122,68,25,.14);
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.08;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:84px 0}
+  .eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);margin-bottom:14px}
+  .lead{font-size:1.18rem;color:var(--gris);max-width:680px}
+  .h-sec{font-size:clamp(1.9rem,4vw,2.5rem);color:var(--naranja-osc);margin-bottom:10px}
+
+  /* SUN motif */
+  .sun{display:inline-block;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,246,230,.9);backdrop-filter:blur(10px);border-bottom:2px solid rgba(224,97,26,.16)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Baloo 2';font-weight:800;font-size:1.12rem;color:var(--naranja-osc)}
+  .brand svg{width:30px;height:30px}
+  .nav-links{display:flex;gap:28px;font-weight:700;font-size:.95rem}
+  .nav-links a{color:var(--marron);transition:color .2s}
+  .nav-links a:hover{color:var(--naranja)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.7rem;color:var(--naranja-osc);cursor:pointer}
+
+  /* HERO */
+  .hero{background:
+      radial-gradient(900px 480px at 88% -8%, var(--sol-claro) 0%, transparent 60%),
+      linear-gradient(180deg, var(--crema) 0%, var(--crema2) 100%);
+      position:relative;overflow:hidden;padding:92px 0 100px}
+  .hero .wrap{position:relative;z-index:3}
+  .hero .sun-big{position:absolute;right:-90px;top:-60px;width:360px;height:360px;z-index:1;opacity:.95}
+  .tag-orgs{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--sol);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--marron);font-size:.9rem;margin-bottom:20px;box-shadow:0 6px 18px rgba(122,68,25,.10)}
+  .hero h1{font-size:clamp(2.7rem,6.4vw,4.6rem);max-width:15ch;margin-bottom:18px;color:var(--tinta)}
+  .hero h1 .hl{color:var(--naranja);position:relative;white-space:nowrap}
+  .hero p.sub{font-size:1.24rem;color:var(--marron);max-width:560px;margin-bottom:28px;font-weight:600}
+  .badges{display:flex;flex-wrap:wrap;gap:11px}
+  .badge{background:#fff;border:2px solid var(--crema2);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--marron)}
+  .badge.hot{background:var(--naranja);border-color:var(--naranja);color:#fff}
+  .badge.sol{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
+
+  /* QUÉ ES */
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+  .intro-card{background:var(--sol);border-radius:var(--r);padding:34px;box-shadow:var(--sombra);color:var(--tinta)}
+  .intro-card h3{font-size:1.4rem;margin-bottom:10px}
+  .nota{font-size:.98rem;color:var(--marron);margin-top:18px;font-style:italic;font-weight:600}
+
+  /* CARDS GENERIC */
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:#fff;border-radius:var(--r);padding:30px;box-shadow:var(--sombra);transition:transform .25s, box-shadow .25s;border:2px solid #fff}
+  .card:hover{transform:translateY(-6px);border-color:var(--sol)}
+  .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;margin-bottom:15px;background:var(--crema2)}
+  .card h3{font-size:1.22rem;margin-bottom:8px;color:var(--naranja-osc)}
+  .card p{color:var(--gris);font-size:.99rem}
+  .can{background:var(--crema2)}
+
+  /* CAMINO */
+  .stage{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:30px 0;border-top:2px dashed rgba(224,97,26,.28)}
+  .stage:first-of-type{border-top:0}
+  .stage-h{display:flex;flex-direction:column;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#fff;padding:8px 15px;border-radius:999px;font-size:.85rem;width:max-content;font-family:'Baloo 2'}
+  .stage-h h3{font-size:1.55rem;color:var(--naranja-osc)}
+  .stage-h span{color:var(--gris);font-size:.92rem;font-weight:700}
+  .classes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cl{background:#fff;border-radius:15px;padding:15px 16px;box-shadow:0 6px 16px rgba(122,68,25,.08)}
+  .cl b{display:block;color:var(--naranja);font-size:.76rem;letter-spacing:.05em;margin-bottom:3px;font-weight:800}
+  .cl span{font-size:.96rem;font-weight:700;color:var(--tinta);line-height:1.28}
+
+  /* VALORES */
+  .values{background:var(--naranja);color:#fff}
+  .values .eyebrow{color:#ffe6c7}
+  .values .h-sec{color:#fff}
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+  .v{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22);border-radius:var(--r);padding:26px}
+  .v .vic{font-size:1.9rem;margin-bottom:10px;display:block}
+  .v h3{font-size:1.12rem;margin-bottom:6px;color:#fff}
+  .v p{color:#fff3e3;font-size:.95rem}
+
+  /* PARA QUIÉN */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+  .who{background:#fff;border-radius:var(--r);padding:30px;box-shadow:var(--sombra)}
+  .who h3{color:var(--naranja-osc);margin-bottom:12px;font-size:1.3rem}
+  .who ul{list-style:none}
+  .who li{padding-left:32px;position:relative;margin-bottom:10px;color:var(--gris);font-weight:600}
+  .who li:before{content:"☀";position:absolute;left:0;top:0;color:var(--sol);font-weight:800;font-size:1.05rem}
+
+  /* INFO */
+  .info{background:var(--crema2);text-align:center}
+  .info .h-sec{margin:0 auto 14px;max-width:18ch}
+  .info .lead{margin:0 auto 26px}
+  .info-card{background:#fff;border-radius:var(--r);box-shadow:var(--sombra);padding:36px;max-width:580px;margin:0 auto;display:flex;flex-direction:column;gap:11px;align-items:center;border:3px solid var(--sol)}
+  .info-card .big{font-family:'Baloo 2';font-size:1.45rem;color:var(--naranja-osc);font-weight:800}
+  .info-card .det{color:var(--gris);font-weight:600}
+  .pill{display:inline-block;background:var(--naranja);color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;margin-top:10px;font-family:'Baloo 2'}
+
+  footer{background:var(--tinta);color:#e9d8bd;padding:42px 0;text-align:center}
+  footer .display{font-size:1.2rem;color:var(--sol);margin-bottom:6px}
+  footer .orgs{font-weight:700;color:#f0dcbd}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .intro-grid{grid-template-columns:1fr;gap:28px}
+    .g3{grid-template-columns:1fr 1fr}
+    .vgrid{grid-template-columns:1fr 1fr}
+    .stage{grid-template-columns:1fr;gap:16px}
+    .classes{grid-template-columns:1fr 1fr}
+    .who-grid{grid-template-columns:1fr}
+    .hero .sun-big{width:240px;right:-70px;top:-40px;opacity:.55}
+  }
+  @media(max-width:600px){
+    section{padding:60px 0}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .nav-links.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--crema);border-bottom:2px solid rgba(224,97,26,.18);padding:8px 24px}
+    .nav-links.open a{padding:12px 0;border-bottom:1px solid rgba(224,97,26,.12)}
+    .g3,.vgrid,.classes{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- SUN SVG (reusable) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="sol-shape">
+      <circle cx="100" cy="100" r="46" fill="#F4A81D"/>
+      <g fill="#F4A81D">
+        <!-- rays -->
+        <g id="ray-set"></g>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="42" fill="#F4A81D"/>
+        <g stroke="#E0611A" stroke-width="13" stroke-linecap="round">
+          <line x1="100" y1="14" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="186"/>
+          <line x1="14" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="186" y2="100"/>
+          <line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/>
+          <line x1="162" y1="38" x2="144" y2="56"/><line x1="56" y1="144" x2="38" y2="162"/>
+        </g>
+      </svg>
+      Caminos Abiertos × Nahual
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#hacer">Qué vas a hacer</a>
+      <a href="#camino">El camino</a>
+      <a href="#valores">Nuestra mirada</a>
+      <a href="#info">Sumate</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="sun-big sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="100" cy="100" r="40" fill="#F4A81D"/>
+    <g stroke="#E0611A" stroke-width="11" stroke-linecap="round">
+      <line x1="100" y1="8" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="192"/>
+      <line x1="8" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="192" y2="100"/>
+      <line x1="30" y1="30" x2="49" y2="49"/><line x1="151" y1="151" x2="170" y2="170"/>
+      <line x1="170" y1="30" x2="151" y2="49"/><line x1="49" y1="151" x2="30" y2="170"/>
+      <line x1="64" y1="14" x2="72" y2="38"/><line x1="128" y1="162" x2="136" y2="186"/>
+      <line x1="14" y1="136" x2="38" y2="128"/><line x1="162" y1="72" x2="186" y2="64"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="tag-orgs">☀ Caminos Abiertos + Proyecto Nahual</span>
+    <h1>Abrimos <span class="hl">caminos</span> con inteligencia artificial</h1>
+    <p class="sub">Educación popular + tecnología. Un curso gratuito donde no venís a mirar pantallas: venís a crear, junto a otres.</p>
+    <div class="badges">
+      <span class="badge hot">100% gratis</span>
+      <span class="badge sol">Sábados a la mañana</span>
+      <span class="badge">12 encuentros</span>
+      <span class="badge">No necesitás saber nada de antes</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es">
+  <div class="wrap intro-grid">
+    <div>
+      <p class="eyebrow">Qué es</p>
+      <h2 class="h-sec">Un espacio para descubrir que sos capaz de crear con tecnología</h2>
+      <p class="lead">Es la escuela de IA que arman juntos Caminos Abiertos y el Proyecto Nahual: educación popular y tecnología para la inclusión. Partimos de lo que ya sabés y de tu realidad, y usamos herramientas libres y gratuitas, así podés seguir creando después desde cualquier compu.</p>
+      <p class="nota">El nahual es tu espíritu guía. Durante el curso vas a crear el tuyo: un proyecto propio que te acompaña y que mostrás, al final, ante tu comunidad.</p>
+    </div>
+    <div class="intro-card reveal">
+      <h3>En pocas palabras</h3>
+      <p>Empezamos por conversar con la IA, seguimos creando imágenes, después hacés tu propia app y la publicás en internet, y terminamos construyendo un agente. Todo en comunidad, sin exámenes y celebrando lo que hacés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ VAS A PODER HACER -->
+<section class="can" id="hacer">
+  <div class="wrap">
+    <p class="eyebrow">Qué vas a poder hacer</p>
+    <h2 class="h-sec">Salís sabiendo crear, de verdad</h2>
+    <p class="lead" style="margin-bottom:36px">Aprender haciendo. Estas son las cosas concretas que te vas a llevar.</p>
+    <div class="grid g3">
+      <div class="card reveal"><div class="ic">💬</div><h3>Hablar con la IA y que te entienda</h3><p>Aprendés a escribir buenos pedidos (prompts) para sacarle lo mejor a modelos gratis como Claude y DeepSeek.</p></div>
+      <div class="card reveal"><div class="ic">🎨</div><h3>Crear tus propias imágenes</h3><p>Generás arte con herramientas abiertas y diseñás tu Nahual y los afiches de tu proyecto.</p></div>
+      <div class="card reveal"><div class="ic">📱</div><h3>Hacer tu propia app</h3><p>Sin saber programar: le describís lo que querés, la creás y la publicás en internet con un link para compartir.</p></div>
+      <div class="card reveal"><div class="ic">🤖</div><h3>Construir un agente de IA</h3><p>Entendés cómo una IA puede hacer tareas sola y armás un mini-agente útil, con cuidado y responsabilidad.</p></div>
+      <div class="card reveal"><div class="ic">🧠</div><h3>Pensar con cabeza propia</h3><p>Aprendés a darte cuenta cuándo la IA inventa o se equivoca, y a cuidar tu información.</p></div>
+      <div class="card reveal"><div class="ic">🤝</div><h3>Trabajar en comunidad</h3><p>Todo se hace acompañade. Vas a enseñar y aprender de otres, y a sentirte parte de un grupo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EL CAMINO -->
+<section id="camino">
+  <div class="wrap">
+    <p class="eyebrow">El camino</p>
+    <h2 class="h-sec">12 sábados, 4 etapas</h2>
+    <p class="lead" style="margin-bottom:30px">De entender la IA a crear con ella y mostrarlo a tu comunidad.</p>
+
+    <div class="stage reveal">
+      <div class="stage-h"><span class="chip" style="background:var(--verde)">Etapa A · Clases 1–3</span><h3>Entender y dialogar</h3><span>Qué es la IA y cómo hablarle</span></div>
+      <div class="classes">
+        <div class="cl"><b>Clase 1</b><span>Encuentro con la IA</span></div>
+        <div class="cl"><b>Clase 2</b><span>El arte de preguntar</span></div>
+        <div class="cl"><b>Clase 3</b><span>Pensamiento crítico y ética</span></div>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <div class="stage-h"><span class="chip" style="background:var(--marron)">Etapa B · Clases 4–6</span><h3>Crear con imágenes</h3><span>Tu identidad visual</span></div>
+      <div class="classes">
+        <div class="cl"><b>Clase 4</b><span>Dibujar con palabras</span></div>
+        <div class="cl"><b>Clase 5</b><span>Narrar con imágenes</span></div>
+        <div class="cl"><b>Clase 6</b><span>Feria y nivelación</span></div>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <div class="stage-h"><span class="chip" style="background:var(--naranja)">Etapa C · Clases 7–9</span><h3>Construir y publicar</h3><span>Tu app online</span></div>
+      <div class="classes">
+        <div class="cl"><b>Clase 7</b><span>Que la idea cobre vida</span></div>
+        <div class="cl"><b>Clase 8</b><span>Construir en equipo</span></div>
+        <div class="cl"><b>Clase 9</b><span>Que viva en internet</span></div>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <div class="stage-h"><span class="chip" style="background:var(--naranja-osc)">Etapa D · Clases 10–12</span><h3>Agentes y comunidad</h3><span>Tu proyecto, mostrado</span></div>
+      <div class="classes">
+        <div class="cl"><b>Clase 10</b><span>La IA que hace cosas</span></div>
+        <div class="cl"><b>Clase 11</b><span>Armamos un mini-agente</span></div>
+        <div class="cl"><b>Clase 12</b><span>Muestra Nahual</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="values" id="valores">
+  <div class="wrap">
+    <p class="eyebrow">Nuestra mirada</p>
+    <h2 class="h-sec">Lo que nos importa</h2>
+    <div class="vgrid">
+      <div class="v reveal"><span class="vic">📚</span><h3>Educación popular</h3><p>Aprendemos entre todes, partiendo de tu vida y tu barrio. Nadie llega vacío.</p></div>
+      <div class="v reveal"><span class="vic">🆓</span><h3>Gratis y libre</h3><p>Herramientas abiertas y gratuitas. Lo que aprendas, lo seguís usando solo.</p></div>
+      <div class="v reveal"><span class="vic">🫂</span><h3>En comunidad</h3><p>Nos ayudamos y celebramos. Sin competencia, sin exámenes, con cooperación.</p></div>
+      <div class="v reveal"><span class="vic">🌅</span><h3>Para transformar</h3><p>No solo consumir tecnología: crear con ella algo que te sirva a vos y a los tuyos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section id="para-quien">
+  <div class="wrap">
+    <p class="eyebrow">Para quién es</p>
+    <h2 class="h-sec">¿Es para mí?</h2>
+    <div class="who-grid">
+      <div class="who reveal">
+        <h3>Sí, es para vos si…</h3>
+        <ul>
+          <li>Tenés curiosidad por la tecnología, aunque nunca hayas programado.</li>
+          <li>Te gusta crear, dibujar, inventar o resolver problemas.</li>
+          <li>Querés aprender algo nuevo y conocer gente.</li>
+          <li>Podés venir los sábados a la mañana.</li>
+        </ul>
+      </div>
+      <div class="who reveal">
+        <h3>No hace falta que…</h3>
+        <ul>
+          <li>Sepas programar ni nada técnico de antes.</li>
+          <li>Tengas una computadora propia: usamos las del espacio.</li>
+          <li>Pagues nada: el curso es completamente gratuito.</li>
+          <li>Vengas con experiencia. Empezamos desde cero, juntes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO / SUMATE -->
+<section class="info" id="info">
+  <div class="wrap">
+    <p class="eyebrow">Sumate</p>
+    <h2 class="h-sec">¿Te interesa? Te estamos esperando</h2>
+    <p class="lead">El curso es gratuito y los cupos son limitados. Acercate a Caminos Abiertos y al Proyecto Nahual para conocer las fechas del próximo grupo.</p>
+    <div class="info-card reveal">
+      <div class="big">☀ Escuela de IA · Caminos Abiertos + Nahual</div>
+      <div class="det">Encuentros: 12 sábados a la mañana</div>
+      <div class="det">Gratis &nbsp;·&nbsp; Para jóvenes &nbsp;·&nbsp; Cupos limitados</div>
+      <span class="pill">Consultá por el próximo grupo</span>
+      <div class="det" style="font-size:.86rem;margin-top:6px">Acá va el contacto real (WhatsApp, mail o formulario) cuando definas el canal.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="display">☀ Abrimos caminos</p>
+    <p class="orgs">Escuela de IA · Caminos Abiertos + Proyecto Nahual</p>
+    <p style="margin-top:6px;font-size:.9rem;color:#c9b394">Educación popular · Tecnología e inclusión · Crear, colaborar y transformar</p>
+  </div>
+</footer>
+
+<script>
+  var mb=document.getElementById('menuBtn'), nl=document.getElementById('navlinks');
+  mb.addEventListener('click',function(){nl.classList.toggle('open')});
+  nl.addEventListener('click',function(e){if(e.target.tagName==='A')nl.classList.remove('open')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
